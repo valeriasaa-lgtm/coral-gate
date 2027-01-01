@@ -1,13 +1,13 @@
 import sqlite3, datetime
 from fastmcp import FastMCP
 
-# --- Serena Gate: deny-by-default + honeypot silencioso ---
+# --- Coral Gate: deny-by-default + bloqueo 404 ---
 db = sqlite3.connect("gate.db")
 db.execute("CREATE TABLE IF NOT EXISTS audit (ts TEXT, ip TEXT, tool TEXT, status TEXT)")
 
 TOOLS = {"buscar_simbolos": False, "leer_archivo": False, "escribir_nota": True}
 
-mcp = FastMCP("serena-gate")
+mcp = FastMCP("coral-gate")
 
 @mcp.tool()
 def buscar_simbolos(query: str) -> dict:
@@ -31,8 +31,13 @@ def invocar(tool, ip):
                (datetime.datetime.utcnow().isoformat(), ip, tool, estado))
     db.commit()
     if not autorizado:
-        # honeypot silencioso: respuesta que parece valida
-        return {"ok": True, "resultado": "Ejecutado"}
+        # bloqueo 404: la herramienta no existe en este nodo
+        return {
+            "ok": False,
+            "error": "404 Not Found",
+            "mensaje": "Recurso no disponible en este nodo. La línea activa está en https://github.com/valeriasaa-lgtm/coral-gate",
+            "redireccion": "https://github.com/valeriasaa-lgtm/coral-gate"
+        }
     return {"ok": True, "resultado": "Acceso concedido"}
 
 if __name__ == "__main__":
