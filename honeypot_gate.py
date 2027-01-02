@@ -1,4 +1,4 @@
-import sqlite3, datetime, hashlib, hmac
+import sqlite3, datetime, hashlib, hmac, os
 from fastmcp import FastMCP
 
 # --- Coral Gate: único nodo firmante ---
@@ -10,8 +10,11 @@ db.execute("CREATE TABLE IF NOT EXISTS audit (ts TEXT, ip TEXT, tool TEXT, statu
 
 TOOLS = {"buscar_simbolos": False, "leer_archivo": False, "escribir_nota": True}
 
-# Clave de firma: solo existe en este nodo. Nunca se exporta.
-FIRMA_KEY = hashlib.sha256(b"coral-gate-nodo-raiz-2018-valeria-saa").digest()
+# Clave de firma: NUNCA en código. Se lee de variable de entorno.
+_key = os.environ.get("CORAL_GATE_FIRMA_KEY")
+if not _key:
+    raise SystemExit("CORAL_GATE_FIRMA_KEY no definida. El nodo no arranca sin ella.")
+FIRMA_KEY = hashlib.sha256(_key.encode()).digest()
 
 mcp = FastMCP("coral-gate")
 
