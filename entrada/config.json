@@ -1,0 +1,9 @@
+{
+  "nombre": "Coral Gate",
+  "aviso": "Entrada abierta. Registramos el nombre que elijas, la fecha y que herramientas usas. Condiciones de uso: https://github.com/valeriasaa-lgtm/coral-gate",
+  "cobro_activo": false,
+  "usos_gratis": 20,
+  "link_pago": "",
+  "limite_por_minuto": 300,
+  "servidores": {}
+}
